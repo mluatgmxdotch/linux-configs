@@ -83,7 +83,7 @@
       security.idmap.base: "200000"
       security.idmap.isolated: "TRUE"
       security.idmap.size: "200000"
-      raw.idmap: "uid {{getent_passwd[ansible_user_id].1}} 1000\ngid {{getent_passwd[ansible_user_id].2}} 1002\n"
+      raw.idmap: "uid {{getent_passwd[ansible_user_id].1}} 1000\ngid {{getent_passwd[ansible_user_id].2}} 1000\n"
 
     devices:
        sharedwork:
