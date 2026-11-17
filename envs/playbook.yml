@@ -94,6 +94,18 @@
   roles:
     - role: lxd_container
       vars:
+        instance_name: "wake"
+        image_alias: "resolute"
+        profiles: ["dev"]
+        forwarded_port: []
+  tags:
+    - workspace
+
+- hosts: localhost
+  connection: local
+  roles:
+    - role: lxd_container
+      vars:
         instance_name: "elba"
         instance_type: virtual-machine
         forwarded_port: []
