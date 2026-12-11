@@ -13,11 +13,19 @@
     - lazygit
     - x11forward
     - docker
-    - code
+    - role: code
+      vars:
+        code_extensions:
+          - ms-dotnettools.csdevkit
+          - ms-azuretools.vscode-docker
+          - ms-azuretools.vscode-azureresourcegroups
+          - hverlin.mise-vscode
+    - chrome
     - nodedev
     - role: dotnetdev
       vars:
         dotnet9: true
     - azure
     - kubernetes
+    - mise
 

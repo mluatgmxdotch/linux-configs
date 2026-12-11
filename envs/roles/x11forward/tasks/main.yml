@@ -3,3 +3,16 @@
   apt: pkg=xbase-clients state=latest
   register: xforwardinst
 
+# the gui profile shares the host X11 socket dir at /mnt/.X11-unix,
+# link it into /tmp on every boot (newer Ubuntu images mount a tmpfs on /tmp)
+- name: Link X11 socket into /tmp
+  copy:
+    dest: /etc/tmpfiles.d/x11-host.conf
+    content: |
+      L+ /tmp/.X11-unix/X0 - - - - /mnt/.X11-unix/X0
+      x /tmp/.X11-unix/X0
+  register: x11link
+
+- name: Create X11 socket link
+  command: systemd-tmpfiles --create /etc/tmpfiles.d/x11-host.conf
+  when: x11link.changed

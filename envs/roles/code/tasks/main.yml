@@ -11,3 +11,15 @@
 
 - name: Install VS Code
   apt: pkg=code state=latest
+
+- name: List installed VS Code extensions
+  command: code --list-extensions
+  register: code_installed_extensions
+  changed_when: false
+  become: no
+
+- name: Install VS Code extensions
+  command: "code --install-extension {{ item }}"
+  loop: "{{ code_extensions }}"
+  when: item | lower not in (code_installed_extensions.stdout_lines | map('lower') | list)
+  become: no

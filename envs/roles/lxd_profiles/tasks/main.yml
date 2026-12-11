@@ -49,8 +49,8 @@
       environment.DISPLAY: :0
     devices:
       X0:
-        path: /tmp/.X11-unix/X0
-        source: /tmp/.X11-unix/X0
+        path: /mnt/.X11-unix
+        source: /tmp/.X11-unix
         type: disk
       mygpu:
         type: gpu

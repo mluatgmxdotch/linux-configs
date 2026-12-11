@@ -1,0 +1,6 @@
+---
+# the package registers its own apt repo (google-chrome.list) for updates,
+# so install the deb directly instead of managing the repo here
+- name: Install Google Chrome
+  apt:
+    deb: https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
