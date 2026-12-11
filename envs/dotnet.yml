@@ -20,11 +20,8 @@
           - ms-azuretools.vscode-docker
           - ms-azuretools.vscode-azureresourcegroups
           - hverlin.mise-vscode
+          - PKief.material-icon-theme
     - chrome
-    - nodedev
-    - role: dotnetdev
-      vars:
-        dotnet9: true
     - azure
     - kubernetes
     - mise

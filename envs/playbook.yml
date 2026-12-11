@@ -58,7 +58,7 @@
     - role: lxd_container
       vars:
         instance_name: "dina"
-        image_alias: noble
+        image_alias: "resolute"
         # aspire dashboard
         forwarded_port: [ "8080", "8081", "8082","17024","11666","3000","3200"]
   tags:
